@@ -67,7 +67,14 @@ void dealloc(Node* head)
 //   function object struct declarations
 // -----------------------------------------------
 
-
+// write a functor for testing filter list
+struct isOdd
+{
+  bool operator()(const int& val) const
+  {
+    return val % 2 == 1;
+  }
+};
 
 
 
@@ -84,10 +91,14 @@ int main(int argc, char* argv[])
     Node* head = readList(argv[1]);
     cout << "Original list: ";
     print(head);
+    
 
     // Test out your linked list code
-
-
+    // initialzie the functor class
+    isOdd pred1;
+    Node* filter1 = llfilter(head, pred1);
+    print(filter1);
+    dealloc(filter1);
 
     
     return 0;

@@ -83,6 +83,23 @@ Node* llfilter(Node* head, Comp pred)
     //*********************************************
     // Provide your implementation below
     //*********************************************
+    // base case
+    if (head == nullptr)
+    {
+        return nullptr;
+    }
+    // recursive step
+    Node* newHead = llfilter(head -> next, pred);
+    if (pred(head -> val))
+    {
+        return newHead;
+    }
+    // bind current node to the new head after filtering
+    else
+    {
+        head -> next = newHead;
+        return head;
+    }
 
 
 }
